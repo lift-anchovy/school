@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -119,11 +118,22 @@
         .action-btn { background: none; border: 1px solid #ddd; padding: 10px 20px; border-radius: 20px; color: #666; font-size: 14px; cursor: pointer; display: flex; align-items: center; gap: 6px; background-color: white; }
         .action-btn:hover { background-color: #f5f5f5; }
 
+        /* --- 추가된 하단 서명 스타일 --- */
+        .creator-signature {
+            margin-top: 25px;
+            color: #D38C61;
+            font-size: 13px;
+            font-weight: bold;
+            text-align: center;
+            letter-spacing: -0.5px;
+            width: 100%;
+        }
     </style>
 </head>
 <body>
 
 <div class="app-container">
+    <!-- 1페이지 -->
     <div id="page1">
         <h1>낱말찾기</h1>
         <p class="subtitle">낱말을 입력하고 퍼즐을 만들어보세요!</p>
@@ -142,8 +152,12 @@
             <div class="word-count">입력된 낱말: <span id="currentCount">0</span>개 (최대 20개)</div>
             <button class="start-btn" id="generateBtn">▷ 퍼즐 만들기</button>
         </div>
+        
+        <!-- 1페이지 하단 서명 -->
+        <div class="creator-signature">기술가정 문선쌤이 직접 만든 사이트♥</div>
     </div>
 
+    <!-- 2페이지 -->
     <div id="page2">
         <h1 contenteditable="true" id="puzzleTitle">낱말찾기</h1>
         <div class="timer-badge">⏱ <span id="timerText">00:00</span></div>
@@ -164,11 +178,14 @@
             <button class="action-btn" id="btnRestart">↻ 새 게임</button>
             <button class="action-btn" id="btnSave">↓ 이미지 저장</button>
         </div>
+
+        <!-- 2페이지 하단 서명 -->
+        <div class="creator-signature" style="margin-top: 30px;">기술가정 문선쌤이 직접 만든 사이트♥</div>
     </div>
 </div>
 
 <script>
-    let words = ['배드민턴', '심폐소생술', '피구', '축구', '비만'];
+    let words = ['주거가치', '식품구성', '옷차림', '가족관계', '소비생활'];
     let targetWords = [];
     let gridSize = 8;
     let gridData = [];
@@ -203,8 +220,7 @@
     
     document.getElementById('addBtn').addEventListener('click', () => {
         const inp = document.getElementById('wordInput');
-        // 띄어쓰기(공백)를 모두 제거하는 로직 추가
-        const w = inp.value.replace(/\s+/g, '');
+        const w = inp.value.replace(/\s+/g, ''); // 띄어쓰기 무시 로직
         
         if(w.length >= 2 && !words.includes(w) && words.length < 20) {
             words.push(w); inp.value = ''; renderTags();
@@ -450,16 +466,24 @@
     });
 
     document.getElementById('btnSave').addEventListener('click', () => {
-        const boardToCapture = document.getElementById('captureArea');
-        html2canvas(boardToCapture, { backgroundColor: '#ffffff', scale: 2 }).then(canvas => {
+        // 하단 서명까지 포함하여 이미지가 저장되도록 캡처 영역을 수정했습니다.
+        const boardToCapture = document.getElementById('page2'); 
+        
+        // 캡처 전에 하단 버튼들을 잠시 숨김 처리합니다. (이미지에 안 나오게)
+        const bottomActions = document.querySelector('.bottom-actions');
+        bottomActions.style.display = 'none';
+
+        html2canvas(boardToCapture, { backgroundColor: '#FDF6E3', scale: 2 }).then(canvas => {
             const link = document.createElement('a');
             const title = document.getElementById('puzzleTitle').innerText;
             link.download = `${title}.png`;
             link.href = canvas.toDataURL();
             link.click();
+            
+            // 캡처 후 다시 버튼들을 나타나게 합니다.
+            bottomActions.style.display = 'flex';
         });
     });
-
 </script>
 </body>
 </html>
